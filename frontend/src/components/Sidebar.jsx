@@ -14,7 +14,7 @@ import UserButton from './UserButton';
 const Sidebar = () => {
 	useEffect(() => {}, []);
 	return (
-		<div className="h-screen min-w-64 bg-gradient-to-b from-gray-900 to-gray-800 text-white flex flex-col shadow-xl">
+		<div className="h-screen min-w-64 bg-gray-800 border-r-1 text-white flex flex-col shadow-xl">
 			{/* Logo */}
 			<div className="p-6 text-2xl font-extrabold tracking-tight">
 				MyApp<span className="text-gray-400">.</span>
@@ -38,9 +38,9 @@ const Sidebar = () => {
 					<BarChart size={20} /> <span>Friend Requests</span>
 				</Link>
 				<Link
-					to="/settings"
+					to="/chats"
 					className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 transition">
-					<Settings size={20} /> <span>Settings</span>
+					<Settings size={20} /> <span>Chats</span>
 				</Link>
 			</nav>
 

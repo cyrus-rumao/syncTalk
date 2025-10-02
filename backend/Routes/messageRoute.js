@@ -1,8 +1,7 @@
-import express from "express";
-import { sendMsg, getUsers } from "../Controllers/messageController.js";
-import { ProtectRoute } from "../middlewares/Auth.js";
+import express from 'express';
+import { getMessages } from '../Controllers/messageController.js';
+import { ProtectRoute } from '../middlewares/Auth.js';
 const router = express.Router();
 
-router.post("/send-msg", sendMsg);
-router.get("/users", ProtectRoute, getUsers);
+router.get('/:friendId', ProtectRoute, getMessages);
 export default router;

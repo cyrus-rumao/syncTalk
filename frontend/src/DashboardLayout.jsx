@@ -4,9 +4,9 @@ import { Outlet } from 'react-router-dom';
 
 const DashboardLayout = () => {
 	return (
-		<div className="flex h-screen">
+		<div className="flex h-screen ">
 			<Sidebar />
-			<div className="flex-1 overflow-y-auto bg-gray-900 text-white">
+			<div className="flex-1 overflow-y-auto w-screen bg-gray-200 text-white">
 				<Outlet />
 			</div>
 		</div>

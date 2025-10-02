@@ -1,22 +1,21 @@
 import { User } from 'lucide-react';
-
-const FriendCard = ({ friend, onClick }) => {
+// import { use } from 'react';
+import { useNavigate } from 'react-router-dom';
+const FriendCard = ({ friend }) => {
+	const navigate = useNavigate();
+	console.log(friend._id);
 	return (
 		<button
-			onClick={onClick}
-			className="w-full flex items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-gray-50 focus:outline-none focus:bg-gray-100">
-			{/* Avatar */}
-			<div className="relative">
-				<div className="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-100">
-					<User className="w-5 h-5 text-indigo-600" />
-				</div>
-				{/* Online indicator (optional, can toggle based on status) */}
-				{/* <span className="absolute bottom-0 right-0 block w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-white"></span> */}
+			onClick={() => navigate(`/chat/${friend._id}`, { state: { friend } })}
+			className="w-full flex items-center gap-4 px-6 py-4 transition-all duration-200 hover:bg-blue-50 focus:bg-blue-100 active:scale-[0.99]">
+			<div className="relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-blue-200 to-indigo-200 text-white shadow-md">
+				<User className="w-6 h-6 text-gray-700" />
+				<span className="absolute bottom-1 right-1 block w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
 			</div>
-
-			{/* Info */}
-			<div className="flex flex-col">
-				<span className="text-sm font-medium text-gray-900">{friend.name}</span>
+			<div className="flex flex-col items-start">
+				<span className="text-sm font-semibold text-gray-800">
+					{friend.name}
+				</span>
 				<span className="text-xs text-gray-500">{friend.email}</span>
 			</div>
 		</button>

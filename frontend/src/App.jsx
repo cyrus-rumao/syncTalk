@@ -3,8 +3,10 @@ import { Toaster } from 'sonner';
 const App = () => {
 	return (
 		<>
-			<Routes />
-			<Toaster richColors />
+			{/* <div className='flex flex-col h-screen'> */}
+				<Routes />
+				<Toaster richColors />
+			{/* </div> */}
 		</>
 	);
 };

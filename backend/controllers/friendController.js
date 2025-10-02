@@ -126,6 +126,7 @@ export const getFriends = async (req, res) => {
 		if (!user) {
 			return res.status(404).json({ message: 'User not found' });
 		}
+		console.log(user.friends);
 		return res.status(200).json(user.friends);
 	} catch (error) {
 		console.error('❌ Error fetching friends:', error);

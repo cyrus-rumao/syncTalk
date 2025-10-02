@@ -9,7 +9,7 @@ import FriendRequests from './Pages/FriendRequests.jsx';
 import Friends from './Pages/Friends.jsx';
 import Spinner from './components/Spinner.jsx';
 import DashboardLayout from './DashboardLayout.jsx';
-
+import ChatPage from './Pages/ChatPage.jsx';
 const AllRoutes = () => {
 	const { user, authChecked } = useAuth();
 	const signedIn = !!user;
@@ -24,7 +24,7 @@ const AllRoutes = () => {
 				path="/"
 				element={signedIn ? <DashboardLayout /> : <Navigate to="/login" />}>
 				<Route
-					index
+					path="/"
 					element={<Home />}
 				/>
 				<Route
@@ -38,6 +38,10 @@ const AllRoutes = () => {
 				<Route
 					path="friends"
 					element={<Friends />}
+				/>
+				<Route
+					path="/chat/:friendId"
+					element={<ChatPage />}
 				/>
 			</Route>
 
