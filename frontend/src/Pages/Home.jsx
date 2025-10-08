@@ -5,22 +5,6 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 
 const Home = () => {
-	const [users, setUsers] = useState([]);
-
-	const fetchusers = async () => {
-		try {
-			const response = await axios.get('http://localhost:4050/api/msg/users', {
-				withCredentials: true,
-			});
-			setUsers(response.data);
-		} catch (error) {
-			console.error('Error fetching users:', error);
-		}
-	};
-	useEffect(() => {
-		fetchusers();
-	}, []);
-
 	return (
 		<>
 			<div
