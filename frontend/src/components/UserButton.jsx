@@ -7,11 +7,11 @@ const UserButton = () => {
 
 	return (
 		<div className="px-4 pb-2">
-			<div className="flex items-center gap-3 w-full p-3 rounded-lg bg-gray-700/50">
+			<div className="flex items-center gap-3 w-full p-3 rounded-lg bg-zinc-700/50">
 				<User size={20} />
 				<div>
 					<div className="font-semibold">{user?.name || 'Guest'}</div>
-					<div className="text-xs text-gray-300">
+					<div className="text-xs text-zinc-300">
 						{user?.email || 'No email'}
 					</div>
 				</div>

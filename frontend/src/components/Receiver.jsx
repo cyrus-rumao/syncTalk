@@ -6,10 +6,10 @@ const ReceiverMessage = ({ message, time }) => (
 		transition={{ type: 'spring', stiffness: 100, damping: 15 }}
 		className="flex justify-start mb-4">
 		<div className="max-w-xs lg:max-w-md">
-			<div className="bg-gray-200 text-gray-800 rounded-lg rounded-tl-none px-4 py-2 shadow">
+			<div className="bg-zinc-200 text-zinc-800 rounded-lg rounded-tl-none px-4 py-2 shadow">
 				<p className="text-sm">{message}</p>
 			</div>
-			<p className="text-xs text-gray-500 mt-1">{time}</p>
+			<p className="text-xs text-zinc-500 mt-1">{time}</p>
 		</div>
 	</motion.div>
 );

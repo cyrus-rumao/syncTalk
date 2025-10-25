@@ -1,52 +1,42 @@
-import React, { useEffect } from 'react';
-import {
-	Home,
-	User,
-	Settings,
-	LogOut,
-	BarChart,
-	User2,
-	Plus,
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { User2, Plus, BarChart, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SignoutButton from './SignoutButton';
 import UserButton from './UserButton';
+import MiniSidebar from './MiniSidebar';
+import ChatInfo from './ChatInfo';
+import axiosInstance from '../../lib/axiosInstance';
 const Sidebar = () => {
-	useEffect(() => {}, []);
+	const [chats, setChats] = useState([]);
+	useEffect(() => {
+		const fetchChats = async () => {
+			try {
+				const chats = await axiosInstance.get('/msg/user/chats');
+				console.log('Chats: ', chats.data);
+				setChats(chats.data);
+			} catch (error) {
+				console.log(error);
+			}
+		};
+		fetchChats();
+	}, []);
+
 	return (
-		<div className="h-screen min-w-64 bg-gray-800 border-r-1 text-white flex flex-col shadow-xl">
-			{/* Logo */}
-			<div className="p-6 text-2xl font-extrabold tracking-tight">
-				MyApp<span className="text-gray-400">.</span>
+		<div className="flex h-screen bg-gradient-to-br from-[#dbeafe] via-[#e0f2fe] to-[#f0f9ff]">
+			{/* Left Mini Sidebar */}
+			<MiniSidebar />
+
+			{/* Main Sidebar */}
+			<div className="min-w-80 ml-16 bg-white/10 backdrop-blur-2xl border-r border-white/20 text-gray-100 flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all duration-300">
+				<div className="p-6 text-2xl font-extrabold tracking-tight text-blue-700 border-b border-white/20 flex items-center justify-between">
+					<span>Chats</span>
+					<Plus
+						size={22}
+						className="text-blue-400 hover:text-blue-500 cursor-pointer transition"
+					/>
+				</div>
+				<ChatInfo chats={chats} />
 			</div>
-
-			{/* Nav Links */}
-			<nav className="flex-1 px-4 space-y-2">
-				<Link
-					to="/friends"
-					className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 transition">
-					<User2 size={20} /> <span>Friends</span>
-				</Link>
-				<Link
-					to="/add-friend"
-					className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 transition">
-					<Plus size={20} /> <span>Add Friend</span>
-				</Link>
-				<Link
-					to="/requests"
-					className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 transition">
-					<BarChart size={20} /> <span>Friend Requests</span>
-				</Link>
-				<Link
-					to="/chats"
-					className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 transition">
-					<Settings size={20} /> <span>Chats</span>
-				</Link>
-			</nav>
-
-			{/* Bottom Action */}
-			<UserButton />
-			<SignoutButton />
 		</div>
 	);
 };

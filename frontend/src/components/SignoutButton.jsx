@@ -4,7 +4,7 @@ import { handleError, handleSuccess } from '../../lib/utils';
 import { useAuth } from '../../lib/AuthContext.jsx';
 import axiosInstance from '../../lib/axiosInstance.jsx'; // Adjust the import path as needed
 import { LogOut } from 'lucide-react';
-const SignoutButton = () => {
+const SignoutButton = ({ open }) => {
 	const { setUser } = useAuth();
 	const handleSignout = async () => {
 		try {
@@ -23,8 +23,9 @@ const SignoutButton = () => {
 	return (
 		<button onClick={() => handleSignout()}>
 			<div className="px-4 pb-6">
-				<div className="flex items-center gap-3 w-full p-3 rounded-lg hover:bg-gray-700 transition">
-					<LogOut size={20} /> <span>Logout</span>
+				<div className="flex items-center gap-3 w-full p-3 rounded-lg text-gray-900  hover:scale-110 transition-transform">
+					<LogOut size={20} />
+					{open && <span className="text-gray-900">Logout</span>}
 				</div>
 			</div>
 		</button>

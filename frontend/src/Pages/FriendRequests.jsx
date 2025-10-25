@@ -37,7 +37,7 @@ const FriendRequests = () => {
 	}, []);
 	if (loading) {
 		return (
-			<div className="h-screen flex items-center justify-center bg-gray-100">
+			<div className="h-screen flex items-center justify-center bg-zinc-100">
 				<div className="animate-spin rounded-full h-10 w-10 border-t-4 border-indigo-600"></div>
 			</div>
 		);
@@ -62,15 +62,15 @@ const FriendRequests = () => {
 		}
 	};
 	return (
-		<div className="min-h-screen w-full bg-gray-100 py-8 px-4 flex flex-col items-center">
+		<div className="min-h-screen w-full bg-zinc-100 py-8 px-4 flex flex-col items-center">
 			<div className="w-full max-w-lg space-y-6">
-				<h1 className="text-2xl font-bold text-gray-800 text-center mb-4">
+				<h1 className="text-2xl font-bold text-zinc-800 text-center mb-4">
 					Friend Requests
 				</h1>
 
 				{/* Sent Requests */}
 				<div className="bg-white shadow-sm rounded-lg p-4">
-					<h2 className="text-lg font-semibold text-gray-700 mb-3 border-b pb-1">
+					<h2 className="text-lg font-semibold text-zinc-700 mb-3 border-b pb-1">
 						Sent Requests
 					</h2>
 					<PendingSentRequests pendingRequests={pendingRequests} />
@@ -78,7 +78,7 @@ const FriendRequests = () => {
 
 				{/* Incoming Requests */}
 				<div className="bg-white shadow-sm rounded-lg p-4">
-					<h2 className="text-lg font-semibold text-gray-700 mb-3 border-b pb-1">
+					<h2 className="text-lg font-semibold text-zinc-700 mb-3 border-b pb-1">
 						Incoming Requests
 					</h2>
 					<IncomingFriendRequests

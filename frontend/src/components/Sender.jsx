@@ -10,7 +10,7 @@ const SenderMessage = ({ message, time }) => (
 			<div className="bg-blue-500 text-white rounded-lg rounded-tr-none px-4 py-2 shadow">
 				<p className="text-sm">{message}</p>
 			</div>
-			<p className="text-xs text-gray-500 mt-1 text-right">{time}</p>
+			<p className="text-xs text-zinc-500 mt-1 text-right">{time}</p>
 		</div>
 	</motion.div>
 );

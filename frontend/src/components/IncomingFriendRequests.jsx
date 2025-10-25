@@ -4,7 +4,7 @@ import { Check, X } from 'lucide-react';
 const IncomingFriendRequests = ({ incomingRequests, onAccept, onReject }) => {
 	if (!incomingRequests || incomingRequests.length === 0) {
 		return (
-			<div className="w-full max-w-md mx-auto mt-6 p-4 bg-white shadow-md rounded-xl text-center text-gray-500">
+			<div className="w-full max-w-md mx-auto mt-6 p-4 bg-white shadow-md rounded-xl text-center text-zinc-500">
 				No incoming friend requests
 			</div>
 		);
@@ -17,10 +17,10 @@ const IncomingFriendRequests = ({ incomingRequests, onAccept, onReject }) => {
 				{incomingRequests.map((req) => (
 					<li
 						key={req.id}
-						className="flex items-center justify-between p-3 border rounded-lg bg-gray-50 hover:bg-gray-100 transition">
+						className="flex items-center justify-between p-3 border rounded-lg bg-zinc-50 hover:bg-zinc-100 transition">
 						<div>
-							<p className="font-medium text-gray-800">{req.name}</p>
-							<p className="text-sm text-gray-500">{req.email}</p>
+							<p className="font-medium text-zinc-800">{req.name}</p>
+							<p className="text-sm text-zinc-500">{req.email}</p>
 						</div>
 						<div className="flex gap-2">
 							<button
