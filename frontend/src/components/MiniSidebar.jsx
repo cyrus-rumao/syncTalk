@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import SignoutButton from './SignoutButton.jsx';
 
 const MiniSidebar = () => {
+	
 	const [open, setOpen] = useState(false);
-
 	return (
 		<div
 			className={`h-screen absolute z-50 left-0 top-0 bg-white/10 backdrop-blur-2xl text-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex  justify-between border-r border-white/20 transition-all duration-100 ${
